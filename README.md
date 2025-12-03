@@ -1,41 +1,58 @@
-# SAT Prep Dashboard - UX Facade
+# SAT Prep Dashboard
 
 ## Overview
 
-This project is a React/Next.js mock-up representing the "Logged In" view for a student who is approximately 50% through their SAT preparation journey.
+This project is a React/Next.js mock-up representing the student view of an SAT preparation dashboard. It displays progress, study plans, upcoming exams, and performance analytics using mock data.
 
-## Design Philosophy & UX Decisions
+## Features
 
-The design addresses the specific anxiety and cognitive load associated with standardized testing.
+- Dynamic progress tracking (scores, completion percentages, study metrics)
 
-### 1. The "Halfway There" State
+- Study plan overview with actionable next steps
 
-A fresh account looks very different from an active one. This dashboard assumes:
+- Practice bank section for question review
 
-- **Data Density:** The user has generated data (scores, strengths, weaknesses). The UI prioritizes _trends_ over empty states.
-- **Sunk Cost/Motivation:** The user is deep in the process. We use a "Streak" counter and a "Projected Score" to maintain momentum and validate their effort so far.
+- Exam scheduling view
 
-### 2. Cognitive Load Reduction
+- Performance analytics mock-up
 
-SAT prep is overwhelming. I utilized the **"Next Action" pattern** in the Hero section.
+- Modular, scalable component structure for future development
 
-- Instead of showing a library of 500 possible lessons, the biggest element on the page is a single button: _Resume Learning_.
-- This removes decision paralysis. The system decides what the student should study next based on their weakest area (simulated here as Linear Equations).
+## Future Development
 
-### 3. Visual Hierarchy
+This project is designed to be open to future growth. The folder structure is organized by feature, and all mock data is isolated in a single file that can later be replaced with a real database or API. UI elements such as progress bars and percentages automatically update based on the data.
 
-1.  **Blue Hero Section:** Immediate call to action.
-2.  **Dark Stats Card:** The "North Star" metric (Projected Score). This is separated visually because it is the number the student cares about most.
-3.  **Subject Breakdown:** Split clearly between Math and Reading/Writing, mirroring the actual SAT structure.
+## Tech Stack
 
-### 4. Technical Stack Choices
-
-- **Next.js App Router:** For server-side rendering capability (future-proofing for when we need to fetch heavy analytics data).
-- **Tailwind CSS:** For rapid iteration of layout and consistent spacing/typography system.
-- **Lucide React:** Chosen for its clean, academic aesthetic which builds trust compared to more playful icon sets.
+- Next.js/React
+- TypeScript
+- Tailwind
 
 ## Running the Project
 
 1. Install dependencies: `npm install`
 2. Run development server: `npm run dev`
 3. Open `http://localhost:3000`
+
+## Folder Structure
+
+```text
+/sat-dashboard
+├── /app
+│   ├── page.tsx          // Main Dashboard Page (Controller)
+│   ├── /study            // Study Plan View
+│   ├── /practice         // Practice Bank View
+│   ├── /schedule         // Exam Schedule View
+│   └── /analytics        // Performance Analytics View
+│
+├── /components
+│   ├── /dashboard        // Feature Widgets (HeroSection, ScoreTracker, ActivityFeed)
+│   ├── /layout           // Structural Elements (Sidebar)
+│   └── /ui               // Atomic UI Elements (Card, ProgressBar)
+│
+├── /lib                  // Utilities
+│   └── mockData.ts       // Hardcoded data with strict TypeScript types
+│
+└── /types
+    └── index.ts          // Centralized TypeScript interfaces (UserState, Activity, NextUp)
+```
